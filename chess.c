@@ -21,7 +21,7 @@ int main(void) {
     set_colors();
     keypad(stdscr, TRUE);
     getmaxyx(stdscr, rows, cols);
-    while (rows < lines || cols < columns) {
+    while (rows < lines || cols < columns || game.status == CHECKMATE || game.status == STALEMATE) {
         erase();
         mvprintw(1, 3, "Screen too small (%d x %d, need %d x %d), press 'Q' to exit", cols, rows, columns, lines);
         key = getch();

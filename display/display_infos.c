@@ -66,11 +66,3 @@ void display_menu(t_game *game) {
     
     attroff(COLOR_PAIR(9));
 }
-
-/*
-for (int z = 0; z < 5; z++) {
-    mvaddnwstr(38 + z, 119 + (0 * 13) + 0, drawings[game->board[row][col].color][QUEEN][z], 13);
-    mvaddnwstr(38 + z, 119 + (1 * 13) + 1, drawings[game->board[row][col].color][ROOK][z], 13);
-    mvaddnwstr(38 + z, 119 + (2 * 13) + 2, drawings[game->board[row][col].color][BISHOP][z], 13);
-    mvaddnwstr(38 + z, 119 + (3 * 13) + 3, drawings[game->board[row][col].color][KNIGHT][z], 13);
-*/

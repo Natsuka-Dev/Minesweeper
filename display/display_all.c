@@ -28,13 +28,8 @@ void display_pieces(t_game *game) {
 void board_display(t_game *game, wint_t key) {
     selected(game, key);
     move_all_pieces(game, key);
-    while (no_legal_move(game, game->turn) && key == 'Q') {
-        display_menu(game);
-        mvprintw(11, 130, "CHECKMATE");
-        key = getch();
-        if (key == 'Q')
-            endwin();
-    }
+    is_check(game, game->turn, (t_pos){-1, -1}); // status = CHECK or ONGOING for the side to move
+    no_legal_move(game, game->turn); // turns it into CHECKMATE or STALEMATE (its drawings are erased by display_pieces)
     display_pieces(game);
     display_pawn_info(game, (t_pos){-1, -1});
     display_rook_info(game, (t_pos){-1, -1});
@@ -43,7 +38,10 @@ void board_display(t_game *game, wint_t key) {
     display_knight_info(game, (t_pos){-1, -1});
     display_king_info(game, (t_pos){-1, -1});
     move_cursor(game, key);
-    is_check(game, game->turn, (t_pos){-1, -1});
     display_menu(game);
+    if (game->status == CHECKMATE) // after display_menu, which would erase it
+        mvprintw(16, 120, "CHECKMATE: %s wins, press 'Q' to quit", (game->turn == C_WHITE) ? "BLACK" : "WHITE");
+    else if (game->status == STALEMATE)
+        mvprintw(16, 120, "STALEMATE: draw, press 'Q' to quit");
     refresh();
 }

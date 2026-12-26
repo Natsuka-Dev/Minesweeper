@@ -64,6 +64,7 @@ void    selected(t_game *game, wint_t key);
 t_pos   king_pos(t_game *game, t_color color);
 
 /* TESTING FUNCIONS */
+bool    no_legal_move(t_game *game, t_color color);
 
 /* PIECES */
 extern const wchar_t *EMPTY[5];

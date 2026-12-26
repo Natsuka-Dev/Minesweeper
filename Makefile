@@ -21,7 +21,8 @@ SRC	=	chess.c						\
 		move/move_king.c			\
 		tools/colors.c				\
 		tools/select.c				\
-		tools/is_check.c
+		tools/is_check.c			\
+		tools/no_legal_move.c
 
 OBJ	=	$(SRC:.c=.o)
 
