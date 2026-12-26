@@ -28,6 +28,13 @@ void display_pieces(t_game *game) {
 void board_display(t_game *game, wint_t key) {
     selected(game, key);
     move_all_pieces(game, key);
+    while (no_legal_move(game, game->turn) && key == 'Q') {
+        display_menu(game);
+        mvprintw(11, 130, "CHECKMATE");
+        key = getch();
+        if (key == 'Q')
+            endwin();
+    }
     display_pieces(game);
     display_pawn_info(game, (t_pos){-1, -1});
     display_rook_info(game, (t_pos){-1, -1});
