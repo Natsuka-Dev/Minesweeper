@@ -32,7 +32,7 @@ int display_pawn_circles(t_game *game, int row, int col) { // pion
             solutions++;
         }
     }
-    if (!game->board[row + color][col].type && !(row + (2 * color) > 7) && !(row + (2 * color) < 0)) {
+    if (!(row + (2 * color) > 7) && !(row + (2 * color) < 0) && !game->board[row + color][col].type) {
         copy = *game;
         copy.board[row + (2 * color)][col].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
         copy.board[row + (2 * color)][col].type = PAWN;
