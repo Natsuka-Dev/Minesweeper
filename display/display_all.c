@@ -32,7 +32,7 @@ void board_display(t_game *game, wint_t key) {
     display_pawn_info(game);
     display_rook_info(game, (t_pos){-1, -1});
     display_bishop_info(game, (t_pos){-1, -1});
-    display_queen_info(game);
+    display_queen_info(game, (t_pos){-1, -1});
     display_knight_info(game, (t_pos){-1, -1});
     display_king_info(game, (t_pos){-1, -1});
     move_cursor(game, key);
