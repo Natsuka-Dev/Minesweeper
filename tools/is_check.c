@@ -19,13 +19,13 @@ static int next_to_king(t_pos king, int row, int col) { // 1 if (row, col) touch
 }
 
 bool is_check(t_game *game, t_color color, t_pos pos) {
-    t_pos king = king_pos(game, color);
-    int check = 0;
-    int row = king.row;
-    int col = king.col;
-    const int sign[4] = {-1, 1, 0, 0};
-    const int forward[8] = {2, -2, 0, 0, 2, -2, 0, 0};
-    const int sides[8] = {0, 0, 1, -1, 0, 0, -1, 1};
+    t_pos       king = king_pos(game, color);
+    int         check = 0;
+    int         row = king.row;
+    int         col = king.col;
+    const int   sign[4] = {-1, 1, 0, 0};
+    const int   forward[8] = {2, -2, 0, 0, 2, -2, 0, 0};
+    const int   sides[8] = {0, 0, 1, -1, 0, 0, -1, 1};
 
     if (pos.row != -1 && pos.col != -1) {
         row = pos.row;
