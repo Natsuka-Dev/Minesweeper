@@ -29,7 +29,7 @@ void board_display(t_game *game, wint_t key) {
     selected(game, key);
     move_all_pieces(game, key);
     display_pieces(game);
-    display_pawn_info(game);
+    display_pawn_info(game, (t_pos){-1, -1});
     display_rook_info(game, (t_pos){-1, -1});
     display_bishop_info(game, (t_pos){-1, -1});
     display_queen_info(game, (t_pos){-1, -1});

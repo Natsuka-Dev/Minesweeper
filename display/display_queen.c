@@ -22,7 +22,7 @@ int display_queen_info(t_game *game, t_pos pos) {
                 if (row + sign[a] * i > 7 || row + sign[a] * i < 0 || col + sign[b] * i > 7 || col + sign[b] * i < 0 || (game->board[row + sign[a] * i][col + sign[b] * i].type && game->board[row + sign[a] * i][col + sign[b] * i].color == game->turn))
                     break ;
                 copy.board[row + sign[a] * i][col + sign[b] * i].color = (game->turn == C_WHITE) ? C_WHITE : C_BLACK;
-                copy.board[row + sign[a] * i][col + sign[b] * i].type = BISHOP;
+                copy.board[row + sign[a] * i][col + sign[b] * i].type = QUEEN;
                 copy.board[row][col].type = NONE;
                 if (!is_check(&copy, (game->turn == C_WHITE) ? C_WHITE : C_BLACK, (t_pos){-1, -1}) && !game->board[row + sign[a] * i][col + sign[b] * i].type) {
                     solutions++;
