@@ -1,48 +1,24 @@
-NAME	=	chess
+TARGET = minesweeper
+CFLAGS = -Wall -Wextra -Werror -D_XOPEN_SOURCE_EXTENDED
+SRC = $(wildcard map/*.c) $(wildcard tools/*.c) main.c
+OBJ = $(SRC:.c=.o)
 
-SRC	=	chess.c						\
-		board/board.c				\
-		display/display_all.c		\
-		display/display_infos.c		\
-		display/display_pawn.c		\
-		display/display_rook.c		\
-		display/display_bishop.c	\
-		display/display_queen.c		\
-		display/display_knight.c	\
-		display/display_king.c		\
-		design/pieces.c				\
-		move/move_cursor.c			\
-		move/move_pawn.c			\
-		move/move_pieces.c			\
-		move/move_rook.c			\
-		move/move_bishop.c			\
-		move/move_queen.c			\
-		move/move_knight.c			\
-		move/move_king.c			\
-		tools/colors.c				\
-		tools/select.c				\
-		tools/is_check.c			\
-		tools/no_legal_move.c
+.DEFAULT : all
 
-OBJ	=	$(SRC:.c=.o)
+all : $(TARGET)
 
-CC	=	cc
-CFLAGS	=	-std=c11 -D_XOPEN_SOURCE_EXTENDED -Wall -Wextra
-LDLIBS	=	-lncursesw
+minesweeper : $(OBJ)
+	cc $(OBJ) -lncurses -g -o $(TARGET)
 
-all: $(NAME)
+.c.o :
+	cc $(CFLAGS) $< -g -c -o $@
 
-$(NAME):	$(OBJ)
-	$(CC) $(OBJ) -o $(NAME) $(LDLIBS)
-
-$(OBJ):	all.h
-
-clean:
+clean :
 	rm -f $(OBJ)
 
-fclean:	clean
-	rm -f $(NAME)
+fclean : clean
+	rm -f $(TARGET)
 
-re:	fclean all
+re : fclean all
 
-.PHONY:	all clean fclean re
+.PHONY : all clean fclean re
